@@ -262,12 +262,12 @@
 												}
 											},
 											"sink": {
-												"type": "JsonSink",
+												"type": "ParquetSink",
 												"storeSettings": {
 													"type": "AzureBlobFSWriteSettings"
 												},
 												"formatSettings": {
-													"type": "JsonWriteSettings"
+													"type": "ParquetWriteSettings"
 												}
 											},
 											"enableStaging": false
@@ -294,15 +294,15 @@
 										],
 										"outputs": [
 											{
-												"referenceName": "ds_f1_formula_single_json",
+												"referenceName": "ds_single_json_paquet",
 												"type": "DatasetReference",
 												"parameters": {
 													"folder_name": {
-														"value": "@concat(item().folder_name)",
+														"value": "@item().folder_name",
 														"type": "Expression"
 													},
 													"file_name": {
-														"value": "@concat(split(item().file_name,'.')[0],'.parquet')",
+														"value": "@concat(split(item().folder_name,'/')[1],'.parquet')",
 														"type": "Expression"
 													}
 												}
