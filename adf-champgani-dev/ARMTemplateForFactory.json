@@ -2181,12 +2181,12 @@
 														}
 													},
 													"sink": {
-														"type": "JsonSink",
+														"type": "ParquetSink",
 														"storeSettings": {
 															"type": "AzureBlobFSWriteSettings"
 														},
 														"formatSettings": {
-															"type": "JsonWriteSettings"
+															"type": "ParquetWriteSettings"
 														}
 													},
 													"enableStaging": false
@@ -2213,15 +2213,15 @@
 												],
 												"outputs": [
 													{
-														"referenceName": "ds_f1_formula_single_json",
+														"referenceName": "ds_single_json_paquet",
 														"type": "DatasetReference",
 														"parameters": {
 															"folder_name": {
-																"value": "@concat(item().folder_name)",
+																"value": "@item().folder_name",
 																"type": "Expression"
 															},
 															"file_name": {
-																"value": "@concat(split(item().file_name,'.')[0],'.parquet')",
+																"value": "@concat(split(item().folder_name,'/')[1],'.parquet')",
 																"type": "Expression"
 															}
 														}
@@ -2613,7 +2613,7 @@
 				"[concat(variables('factoryId'), '/datasets/ds_json_multiple1')]",
 				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_mlutiple_json_sink')]",
 				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_single_json_source')]",
-				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_single_json')]",
+				"[concat(variables('factoryId'), '/datasets/ds_single_json_paquet')]",
 				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_csv_soure')]",
 				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_csv_sink')]",
 				"[concat(variables('factoryId'), '/datasets/ds_f1_formula_archieve_soure')]",
@@ -4855,6 +4855,37 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ds_single_json_paquet')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_stdevelopmentgani",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"folder_name": {
+						"type": "string"
+					},
+					"file_name": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ls_stdevelopmentgani')]"
+			]
 		}
 	]
 }
