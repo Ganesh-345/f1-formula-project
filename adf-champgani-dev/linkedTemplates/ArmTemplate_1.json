@@ -1937,7 +1937,7 @@
 															{
 																"name": "source_file_name",
 																"value": {
-																	"value": "@concat(item().folder_name,'/',item().file_name,'/',item().file_name,'.csv')",
+																	"value": "@concat(item().folder_name,'/',item().file_name)",
 																	"type": "Expression"
 																}
 															},
@@ -2046,7 +2046,7 @@
 															{
 																"name": "source_file_name",
 																"value": {
-																	"value": "@concat(item().folder_name,'/',item().file_name,'/',item().file_name,'.csv')",
+																	"value": "@concat(item().folder_name,'/',item().file_name)",
 																	"type": "Expression"
 																}
 															},
