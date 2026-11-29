@@ -2260,11 +2260,11 @@
 											"type": "DatasetReference",
 											"parameters": {
 												"folder_name": {
-													"value": "@concat(item().folder_name,'/',item().file_name)",
+													"value": "@item().folder_name",
 													"type": "Expression"
 												},
 												"file_name": {
-													"value": "@concat(item().file_name,'.parquet')",
+													"value": "@concat(split(item().file_name,'.')[0],'.parquet')",
 													"type": "Expression"
 												}
 											}
@@ -2349,11 +2349,11 @@
 														"type": "DatasetReference",
 														"parameters": {
 															"folder_name": {
-																"value": "@concat(item().folder_name,'/',item().file_name)",
+																"value": "@item().folder_name",
 																"type": "Expression"
 															},
 															"file_name": {
-																"value": "@concat(item().file_name,'.parquet')",
+																"value": "@concat(split(item().file_name,'.')[0],'.parquet')",
 																"type": "Expression"
 															}
 														}
@@ -2365,11 +2365,11 @@
 														"type": "DatasetReference",
 														"parameters": {
 															"folder_name": {
-																"value": "@concat('archive','/',item().folder_name,'/',formatDateTime(utcNow(),'yyyy'),'/',formatDateTime(utcNow(),'MM'),'/',formatDateTime(utcNow(),'dd'),'/',item().file_name)",
+																"value": "@concat('archive','/',item().folder_name,'/',formatDateTime(utcNow(),'yyyy'),'/',formatDateTime(utcNow(),'MM'),'/',formatDateTime(utcNow(),'dd'))\n",
 																"type": "Expression"
 															},
 															"file_name": {
-																"value": "@concat(item().file_name,'.parquet')",
+																"value": "@concat(split(item().file_name,'.')[0],'.parquet')",
 																"type": "Expression"
 															}
 														}
